@@ -141,7 +141,8 @@ function InterviewPage() {
           ? `My skills are: ${skills}`
           : "I have general software development skills.";
           
-        const res = await fetch("http://localhost:5000/api/interview/start", {
+        const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+        const res = await fetch(`${API_BASE_URL}/api/interview/start`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ resumeText }),
@@ -195,7 +196,8 @@ function InterviewPage() {
         parts: [{ text: m.text }]
       }));
 
-      const res = await fetch("http://localhost:5000/api/interview/answer", {
+      const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+      const res = await fetch(`${API_BASE_URL}/api/interview/answer`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ answer: userText, conversationHistory: history }),
@@ -235,7 +237,8 @@ function InterviewPage() {
         parts: [{ text: m.text }]
       }));
 
-      const res = await fetch("http://localhost:5000/api/interview/report", {
+      const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+      const res = await fetch(`${API_BASE_URL}/api/interview/report`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ conversationHistory: history }),
